@@ -1,15 +1,3 @@
-module NonMarkovMeasure
-
-using LinearAlgebra
-using SparseArrays
-using OrdinaryDiffEq
-
-include(joinpath(@__DIR__, "HEOM_funcs.jl"))
-using .HEOM_funcs: BuildHEOM
-
-export blp_measure
-
-
 function _propagate_stream(f!, Lmat, d, ops0::Vector{Matrix{ComplexF64}},
                            times::AbstractVector; abstol = 1e-9, reltol = 1e-9)
     d2   = d * d
@@ -221,6 +209,4 @@ function blp_measure(H_S::AbstractMatrix, L::AbstractMatrix,
         end
         return best_N, times, D_opt, nothing
     end
-end
-
 end

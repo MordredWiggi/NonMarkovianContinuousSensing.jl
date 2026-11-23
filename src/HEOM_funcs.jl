@@ -1,16 +1,3 @@
-module HEOM_funcs
-export BuildHEOM, check_HEOM_convergence
-export leading_eigenpairs, liouvillian_gap
-
-using SparseArrays
-using LinearAlgebra
-using Arpack
-using OrdinaryDiffEq
-using Distributed
-using ProgressMeter
-using Random
-using KrylovKit
-
 """
 Helper function to append a sparse block to the full Liouvillian.
 """
@@ -367,4 +354,3 @@ function liouvillian_gap(L::AbstractMatrix; drop_zero::Bool = false, zero_tol::R
 end
 
 
-end

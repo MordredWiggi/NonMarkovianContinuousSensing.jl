@@ -296,7 +296,7 @@ eigenvalue σ₀ of the deformed generator.
 - `rbar`: the Richardson extrapolation of the finite differences `rbar_fd` at dp and `rbar_fd_half`
   at dp/2, with σ₀ at both in `sigma0` and `sigma0_half`.
 - `method = :krylovkit` replaces shift-invert by KrylovKit's Arnoldi for the rightmost eigenvalues
-  ([`HEOM_funcs.leading_eigenpairs`](@ref), `krylovdim` vectors). Generators of dimension ≤ `dense_max` stay dense.
+  ([`leading_eigenpairs`](@ref), `krylovdim` vectors). Generators of dimension ≤ `dense_max` stay dense.
 - `parallel_pair = true` computes σ₀(dp) and σ₀(dp/2) in two concurrent tasks
 - `gap_tol` (default `tol`) tolerance of the eigenvalues of ℒ₀, which only give the gap (for
   dp and the stability check) and, with Arnoldi, the start vector of the σ₀ iterations.
@@ -320,7 +320,7 @@ function ultimate_QFI_rate(deformed_generator; rbar_guess::Real = NaN,
     method in (:shiftinvert, :krylovkit) ||
         throw(ArgumentError("unknown method $method, use :shiftinvert or :krylovkit"))
     m = n <= dense_max ? :dense : method
-    s = HEOM_funcs.liouvillian_gap(L0; drop_zero = true, nev = nev_gap + 1, method = m, sigma = sigma_gap,
+    s = liouvillian_gap(L0; drop_zero = true, nev = nev_gap + 1, method = m, sigma = sigma_gap,
                                    tol = gap_tol, krylovdim = gap_krylovdim, x0 = gap_x0,
                                    maxiter = m === :krylovkit ? 1000 : 100_000)
     Δ, λ_lead, v0, vsum = s.gap, s.eigs, s.v0, s.vsum
@@ -363,13 +363,13 @@ function _ultimate_rate_fd(deformed_generator, dp::Real; tol::Real = 1e-12, dens
         λ = eigvals(Matrix(Ld))
         σ = λ[argmin(abs.(λ))]
     elseif method === :krylovkit
-        σ = HEOM_funcs.leading_eigenpairs(Ld; nev = 1, method = :krylovkit, x0 = krylov_x0,
+        σ = leading_eigenpairs(Ld; nev = 1, method = :krylovkit, x0 = krylov_x0,
                                           krylovdim = krylovdim, tol = tol, maxiter = 1000)[1][1]
         (isfinite(gap) && !(abs(real(σ)) < gap / 2)) &&
             @warn "Arnoldi σ₀ = $σ at dp = $dp is not small against the gap $gap: probably not " *
                   "the eigenvalue continued from 0"
     elseif method === :shiftinvert
-        σ = HEOM_funcs.leading_eigenpairs(Ld; nev = 1, method = :shiftinvert, sigma = 0.0, tol = tol,
+        σ = leading_eigenpairs(Ld; nev = 1, method = :shiftinvert, sigma = 0.0, tol = tol,
                                           maxiter = 10_000)[1][1]
     else
         throw(ArgumentError("unknown method $method, use :shiftinvert or :krylovkit"))
@@ -441,7 +441,7 @@ function _warm_start_vector(v::AbstractVector, nidx::Int, d_from::Int, d_to::Int
         throw(DimensionMismatch("length $(length(v)) is not a depth-$d_from hierarchy with $nidx indices"))
     w = zeros(ComplexF64, nS2 * binomial(d_to + nidx, nidx))
     i = 0
-    for (j, k) in enumerate(HEOM_funcs.auxiliaryIndices(nidx, d_to))
+    for (j, k) in enumerate(auxiliaryIndices(nidx, d_to))
         sum(k) <= d_from || continue
         w[(j-1)*nS2+1:j*nS2] .= @view v[i*nS2+1:(i+1)*nS2]
         i += 1
