@@ -19,7 +19,7 @@ It accompanies the paper *Non-Markovianity as a Resource for Continuous Sensing*
 The package can be installed from GitHub
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/<github-user>/NonMarkovianContinuousSensing.jl")
+Pkg.add(url = "https://github.com/MordredWiggi/NonMarkovianContinuousSensing.jl")
 ```
 
 
