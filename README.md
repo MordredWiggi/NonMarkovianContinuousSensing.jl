@@ -3,10 +3,10 @@
 Quantum Fisher information (QFI) of continuously monitored open quantum systems coupled to
 non-Markovian environments. The package computes
 
-- the **non-Markovian unraveling QFI** $\tilde{\mathcal{Q}}$ of a continuous measurement (e.g. homodyne detection or photon counting) of the environment, i.e. the Fisher information of the measurement record plus the QFI of the conditional
+- the **non-Markovian unraveling QFI** Q̃ of a continuous measurement (e.g. homodyne detection or photon counting) of the environment, i.e. the Fisher information of the measurement record plus the QFI of the conditional
   system state, from the **conditional HEOM (cHEOM)** (or from a Markovian pseudomode embedding as a benchmark).
-- the **ultimate QFI** $\mathcal{Q}_U(t)$ of system and environment together, which bounds every measurement
-  strategy, and its **asymptotic rate** $\bar{r} = \lim \mathcal{Q}_U(t)/t$;
+- the **ultimate QFI** `Q_U(t)` of system and environment together, which bounds every measurement
+  strategy, and its **asymptotic rate** `r̄ = lim Q_U(t)/t`;
 - the same quantities for the **Markovian reference system**, and tools
   around them: the HEOM Liouvillian, Liouvillian gaps, the BLP measure of non-Markovianity and the
   bright/dark-mode populations of a multimode bath.
@@ -25,35 +25,35 @@ Pkg.add(url = "https://github.com/<github-user>/NonMarkovianContinuousSensing.jl
 
 ## Model and conventions
 
-- **Environment.** The system with Hamiltonian $H_S$ couples through the operator $L$ to $M$
+- **Environment.** The system with Hamiltonian `H_S` couples through the operator `L` to `M`
   damped bosonic pseudomodes described by
-  $$
-  H_{SC} = H_S + \sum_{j=1}^M \omega_j a_j^\dagger a_j + \sum_{j=1}^M g_j(L a_j^\dagger + L^\dagger a_j)\;.
-  $$
-  The pseudomodes lose excitations to their residual Markovian baths, described by Lindblad dissipators $\mathcal{D}[\sqrt{\kappa_j}a_j]$ with $\mathcal{D}[O]\rho= O\rho O^\dagger - \{O^\dagger O, \rho\}/2$, which amounts to a bath of the system with correlation function 
-  $$
-  \alpha(\tau) = \sum_{j=1}^M \alpha_j(\tau) \qquad \alpha_j(\tau) = g_j^2 e^{-i\omega_j\tau - \kappa_j \tau/2}\;.
-  $$
+
+      H_SC = H_S + Σⱼ ωⱼ aⱼ†aⱼ + Σⱼ gⱼ (L aⱼ† + L† aⱼ)
+
+  The pseudomodes lose excitations to their residual Markovian baths, described by Lindblad dissipators 𝒟[√κⱼ aⱼ] with 𝒟[O]ρ = OρO† - {O†O, ρ}/2, which amounts to a bath of the system with correlation function 
+
+      α(τ) = Σⱼ αⱼ(τ),    αⱼ(τ) = gⱼ² exp(-iωⱼτ - κⱼτ/2)
+
   This is equivalent to a spectral density composed of a sum of Lorentzians
-  $$
-  J(\omega) = \sum_{j=1}^M J_j(\tau) \qquad J_j(\tau) = \frac{g_j^2 \kappa_j}{(\omega-\omega_j)^2 + \kappa_j^2/4}\;.
-  $$
-  The mode parameters $g_j$, $\kappa_j$, $\omega_j$ (and the detection
-  parameters $\eta_j$, $\Phi_j$) are always passed as length-$M$ vectors. Units with $\hbar=1$.
-- **Estimated parameter.** The unknown parameter $\lambda$ enters the system Hamiltonian $H_S=H_S(\lambda)$.
-- **Detection.** The output of every pseudomode is monitored by its own detector, with efficiency $\eta_j$
-  and, for homodyne detection (`HD`), local-oscillator phase $\Phi_j$, `PD` is photon counting. Functions
-  ending in `_finiteEff` propagate mixed conditional states and allow $\eta<1$, while those without the suffix
-  assume $\eta=1$ and propagate pure states.
+
+      J(ω) = Σⱼ Jⱼ(ω),    Jⱼ(ω) = gⱼ² κⱼ / ((ω - ωⱼ)² + κⱼ²/4)
+
+  The mode parameters `gⱼ`, `κⱼ`, `ωⱼ` (and the detection
+  parameters `ηⱼ`, `Φⱼ`) are always passed as length-`M` vectors. Units with ħ = 1.
+- **Estimated parameter.** The unknown parameter λ enters the system Hamiltonian `H_S = H_S(λ)`.
+- **Detection.** The output of every pseudomode is monitored by its own detector, with efficiency `ηⱼ`
+  and, for homodyne detection (`HD`), local-oscillator phase `Φⱼ`, `PD` is photon counting. Functions
+  ending in `_finiteEff` propagate mixed conditional states and allow `η < 1`, while those without the suffix
+  assume `η = 1` and propagate pure states.
 - **Outputs.** The unraveling functions return `(t, FI, QFI)`: the time grid, the Fisher information of
   the measurement record and the QFI of the conditional state, each averaged over the trajectories.
   Their sum `FI .+ QFI` is the unraveling QFI. Optional outputs are appended as described in the
   docstrings (e.g. in `unrav_QFI_HD_combined_system`).
-- **Truncation.** The HEOM keeps the auxiliary density operators with $\sum_j (n_j + m_j) \le k_\text{max}$, while the pseudomode embedding truncates every mode at $N_\text{max}$. Check convergence in the truncation, e.g. with `check_HEOM_convergence`. The rate functions raise the truncation themselves until $\bar{r}$ is converged.
+- **Truncation.** The HEOM keeps the auxiliary density operators with Σⱼ(nⱼ + mⱼ) ≤ `k_max`, while the pseudomode embedding truncates every mode at `N_max`. Check convergence in the truncation, e.g. with `check_HEOM_convergence`. The rate functions raise the truncation themselves until r̄ is converged.
 
 ## Example
 
-A simple qubit with $H_S = \Omega \sigma_z/2$ whose frequency $\Omega$ is estimated. The qubit decays through $L=\sigma_-$ into a single
+A simple qubit with `H_S = Ω σ_z/2` whose frequency `Ω` is estimated. The qubit decays through `L = σ₋` into a single
 Lorentzian pseudomode, resonant with the qubit, whose output field is monitored by homodyne detection.
 
 ```julia
@@ -93,8 +93,8 @@ Q_U = ultimate_QFI_HEOM(H - dp/2 * dH, H + dp/2 * dH, L, ρ0, t, 8, g, κs, ωs,
 | Unraveling QFI, conditional HEOM | `cHEOM_QFI_HD`, `cHEOM_QFI_PD` |
 | Unraveling QFI, pseudomode embedding | `unrav_QFI_HD_combined_system`, `unrav_QFI_HD_combined_system_finiteEff`, `unrav_QFI_PD_combined_system`, `unrav_QFI_PD_combined_system_finiteEff` |
 | Unraveling QFI, Markovian reference | `unrav_QFI_HD_reduced_system`, `unrav_QFI_HD_reduced_system_finiteEff`, `unrav_QFI_PD_reduced_system`, `unrav_QFI_PD_reduced_system_finiteEff` |
-| Ultimate QFI Q̄(t) | `ultimate_QFI_HEOM`, `ultimate_QFI_combined_system`, `ultimate_QFI_reduced_markovian_system` |
-| Asymptotic rate r̄ | `ultimate_QFI_rate_HEOM`, `ultimate_QFI_rate_combined_system`, `ultimate_QFI_rate_reduced_markovian` |
+| Ultimate QFI | `ultimate_QFI_HEOM`, `ultimate_QFI_combined_system`, `ultimate_QFI_reduced_markovian_system` |
+| Asymptotic ultimate QFI rate r̄ | `ultimate_QFI_rate_HEOM`, `ultimate_QFI_rate_combined_system`, `ultimate_QFI_rate_reduced_markovian` |
 | Building blocks | `BuildHEOM`, `build_combined_system`, `spin_matrices`, `liouvillian_gap`, `check_HEOM_convergence` |
 | Bath characterisation | `blp_measure`, `bright_dark_dynamics_combined_system` |
 
@@ -115,7 +115,7 @@ addprocs(8)
 
 Workers started with `addprocs(n)` on the same machine use the active project. Workers on other nodes
 (e.g. through `SlurmClusterManager`) need it passed explicitly:
-`addprocs(manager; exeflags = `--project=$(Base.active_project())`)`.
+``addprocs(manager; exeflags = `--project=$(Base.active_project())`)``.
 
 ## Tests
 
