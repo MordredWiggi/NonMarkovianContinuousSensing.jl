@@ -1,6 +1,6 @@
 name = "NonMarkovianContinuousSensing"
 uuid = "b53c619d-6048-4bdc-8efa-e69779f33ada"
-version = "0.1.0"
+version = "1.0.0"
 authors = ["Jan Schumann"]
 
 [deps]
